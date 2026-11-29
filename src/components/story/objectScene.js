@@ -14,7 +14,8 @@ import { materials, checkeredFlag, gamepad, database, microcontroller, laptop } 
 import { sampleObject } from './objectParticles.js'
 import { createParticleLayer } from './particleLayer.js'
 
-export const STEPS = 6
+export const STEPS = 7
+const FIRST = 2 // étape du premier projet (0 = accueil, 1 = « Qui je suis »)
 const BG = '#000000'
 
 // objet de chaque projet ; la base de données tourne sur elle-même,
@@ -22,9 +23,10 @@ const BG = '#000000'
 const BUILDERS = { 'gp-explorer': checkeredFlag, 'fps-zombie': gamepad, 'stage-dsin': database, 'centre-aquatique': microcontroller }
 const SWING = new Set(['gp-explorer', 'fps-zombie', 'centre-aquatique'])
 
-// plans de caméra : accueil, 4 chapitres, fin ; `side` laisse la place au panneau de texte
+// plans de caméra : accueil, « Qui je suis » (particules dispersées), 4 chapitres, fin ; `side` laisse la place au panneau de texte
 const SHOTS = [
   { pos: [0, 3, 13], look: [0, 0.4, 0], side: 0.75, down: 0 },
+  { pos: [0, 4, 16], look: [0, 0.8, 0], side: 0 },
   { pos: [0, 3, 12], look: [0, 1.7, 0], side: 1, mobileDown: 1.3 }, // drapeau : plus haut, on le descend sur téléphone
   { pos: [0, 3, 12], look: [0, 0.8, 0], side: -1 },
   { pos: [0, 3, 12], look: [0, 1.1, 0], side: 1 },
@@ -71,6 +73,7 @@ export async function createStoryScene(canvas, { reducedMotion, onSelect, onHove
   const pc = laptop(M)
   await pause()
   const intro = await sampleObject(pc, N, { scale: SCALE })
+  await pause()
   const scatter = { pos: new Float32Array(N * 3), col: new Float32Array(N * 3).fill(1) }
   for (let k = 0; k < N; k++) {
     const u = Math.random() * Math.PI * 2
@@ -84,7 +87,7 @@ export async function createStoryScene(canvas, { reducedMotion, onSelect, onHove
   pc.traverse((m) => m.geometry?.dispose())
 
   await pause()
-  const layer = createParticleLayer({ shapes: [intro, ...single, scatter], pixelRatio: renderer.getPixelRatio(), size: lowPower ? 2.6 : 2.1 })
+  const layer = createParticleLayer({ shapes: [intro, scatter, ...single, scatter], pixelRatio: renderer.getPixelRatio(), size: lowPower ? 2.6 : 2.1 })
   scene.add(layer.points)
 
   // zone de survol : une sphère invisible autour de l'objet du chapitre en cours
@@ -119,9 +122,11 @@ export async function createStoryScene(canvas, { reducedMotion, onSelect, onHove
     // pour que le passage au chapitre suivant reste court
     if (step === 0) return (((t * 0.35 + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) - Math.PI
     if (step === STEPS - 1) return 0
-    return SWING.has(chapters[step - 1]?.slug) ? -0.3 + Math.sin(t * 0.4) * 0.35 : -0.5 + Math.sin(t * 0.25) * 0.6
+    if (step === 1) return 0
+    return SWING.has(chapters[step - FIRST]?.slug) ? -0.3 + Math.sin(t * 0.4) * 0.35 : -0.5 + Math.sin(t * 0.25) * 0.6
   }
-  const visibleAt = (step) => (step === STEPS - 1 ? 0 : 1)
+  // « Qui je suis » (étape 1) et la fin : les particules se dispersent et disparaissent, le texte reste seul
+  const visibleAt = (step) => (step === 1 || step === STEPS - 1 ? 0 : 1)
 
   function resize() {
     const w = canvas.clientWidth
@@ -172,7 +177,7 @@ export async function createStoryScene(canvas, { reducedMotion, onSelect, onHove
     // survol : l'objet du chapitre en cours ouvre son projet
     const ch = Math.round(current)
     raycaster.setFromCamera(pointer, camera)
-    const slug = ch >= 1 && ch <= n && raycaster.intersectObject(hitZone).length ? chapters[ch - 1].slug : null
+    const slug = ch >= FIRST && ch < FIRST + n && raycaster.intersectObject(hitZone).length ? chapters[ch - FIRST].slug : null
     if (slug !== hovered) {
       hovered = slug
       canvas.style.cursor = slug ? 'pointer' : ''

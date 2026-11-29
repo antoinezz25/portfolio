@@ -1,12 +1,15 @@
 <script setup>
 // Récit au défilement : la scène 3D reste fixe derrière, les chapitres défilent devant.
-// Chapitre 0 = accueil, 1 à 4 = projets (ordre chronologique), 5 = suite.
+// Étape 0 = accueil, 1 = « Qui je suis », 2 à 5 = projets (ordre chronologique), 6 = suite.
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import ScreenFrame from '../ScreenFrame.vue'
 import { asset } from '../../data/asset'
 import { profile } from '../../data/profile'
 import { featuredProjects, otherProjects } from '../../data/projects'
+import { languages } from '../../data/skills'
+
+const FIRST = 2 // étape du premier projet
 
 const router = useRouter()
 const chapters = [...featuredProjects].sort((a, b) => a.start.localeCompare(b.start))
@@ -22,7 +25,7 @@ let scene = null
 let observer
 
 const chapter = computed(() => Math.round(progress.value))
-const inProjects = computed(() => chapter.value >= 1 && chapter.value <= chapters.length)
+const inProjects = computed(() => chapter.value >= FIRST && chapter.value < FIRST + chapters.length)
 const hoveredProject = computed(() => chapters.find((p) => p.slug === hovered.value))
 const firstShot = (p) => p.shots.find((s) => s.src) ?? p.shots[0]
 
@@ -42,15 +45,24 @@ async function pageIdle() {
 }
 
 function onScroll() {
-  // p vaut exactement i quand le centre du chapitre i est au milieu de l'écran
-  const mid = window.innerHeight * 0.5
-  const centers = steps.value.map((el) => {
+  // p vaut exactement i tant que le chapitre i remplit l'écran : la 3D reste immobile pendant la lecture,
+  // puis passe au chapitre suivant entre deux. Pour un chapitre plus court que l'écran, ce palier se réduit à son centre.
+  const vh = window.innerHeight
+  const mid = vh * 0.5
+  const holds = steps.value.map((el) => {
     const r = el.getBoundingClientRect()
-    return r.top + r.height / 2
+    const pad = Math.max(0, (r.height - vh) / 2)
+    const c = r.top + r.height / 2
+    return [c - pad, c + pad] // [début, fin] du palier, en position du milieu de l'écran
   })
   let p = 0
-  for (let i = 0; i < centers.length - 1; i++) {
-    if (mid >= centers[i]) p = i + Math.min(1, (mid - centers[i]) / (centers[i + 1] - centers[i]))
+  for (let i = 0; i < holds.length; i++) {
+    const [start, end] = holds[i]
+    if (mid >= start) p = i
+    if (i < holds.length - 1 && mid > end) {
+      const next = holds[i + 1][0]
+      p = i + Math.min(1, (mid - end) / Math.max(1, next - end))
+    }
   }
   progress.value = p
   scene?.setProgress(p)
@@ -91,7 +103,7 @@ onMounted(async () => {
   // le visiteur a pu changer de page pendant la préparation
   if (!root.value) return created.dispose()
   scene = created
-  scene.setProgress(progress.value)
+  onScroll()
   ready.value = true
   window.addEventListener('pointermove', onPointer, { passive: true })
   root.value.addEventListener('click', onClick)
@@ -115,9 +127,9 @@ onBeforeUnmount(() => {
 
       <!-- repère de chapitre -->
       <div class="story__counter" :class="{ 'is-shown': inProjects && ready }">
-        <span class="story__num">{{ String(Math.min(chapter, chapters.length)).padStart(2, '0') }}</span>
+        <span class="story__num">{{ String(Math.min(chapter - FIRST + 1, chapters.length)).padStart(2, '0') }}</span>
         <span class="muted"> / {{ String(chapters.length).padStart(2, '0') }}</span>
-        <span class="story__track"><span class="story__fill" :style="{ transform: `scaleX(${Math.min(1, Math.max(0, (progress - 0.5) / chapters.length))})` }"></span></span>
+        <span class="story__track"><span class="story__fill" :style="{ transform: `scaleX(${Math.min(1, Math.max(0, (progress - FIRST + 0.5) / chapters.length))})` }"></span></span>
       </div>
       <p class="story__hover" :class="{ 'is-shown': hoveredProject }">
         <template v-if="hoveredProject">{{ hoveredProject.label }} · cliquer pour ouvrir</template>
@@ -148,11 +160,59 @@ onBeforeUnmount(() => {
       <img v-if="static3d" class="hero__poster" :src="asset('img/accueil-ordinateur.webp')" alt="" width="1050" height="770" />
     </div>
 
-    <!-- 1 à 4. Projets -->
+    <!-- 1. Qui je suis : les particules se dispersent, le texte reste seul -->
+    <section id="a-propos" :ref="(el) => (steps[1] = el)" class="step step--about" aria-labelledby="t-apropos">
+      <div class="about-wrap">
+      <header class="sec-head">
+        <p class="kicker">À propos</p>
+        <h2 id="t-apropos" class="sec-title">Qui je suis</h2>
+        <p class="sec-lead">Étudiant en 3<sup>e</sup> année de BUT Informatique, passionné par la donnée et l’IA.</p>
+      </header>
+
+      <div class="about">
+        <div class="card about__text rise">
+          <p>
+            Ce qui me plaît, c’est de <strong>partir de données brutes et d’en faire quelque chose d’utile</strong> :
+            une alerte, un tableau de bord, une prévision.
+          </p>
+          <p>
+            J’ai découvert ce métier pendant mon <strong>stage à la DSIN de l’Université Marie et Louis Pasteur</strong>,
+            où j’ai construit un flux de données utilisé chaque jour par une application de santé étudiante.
+          </p>
+          <p>
+            Je suis <strong>rigoureux et autonome</strong>, mais j’aime travailler en équipe et partager une solution dès
+            que je la trouve. Face à un bug tenace, je garde mon calme et je cherche méthodiquement.
+          </p>
+        </div>
+
+        <div class="about__side">
+          <div class="card rise">
+            <h3 class="card__title">Formation</h3>
+            <p><strong>BUT Informatique</strong></p>
+            <p class="muted small">IUT Nord Franche-Comté, Belfort · 2024 à 2027</p>
+            <p class="fact-gap"><strong>Bac général, mention bien</strong></p>
+            <p class="muted small">Maths et NSI · 2024</p>
+          </div>
+          <div class="card rise">
+            <h3 class="card__title">Langues</h3>
+            <p class="chips">
+              <span v-for="l in languages" :key="l.name" class="chip">{{ l.name }} · {{ l.level }}</span>
+            </p>
+          </div>
+          <div class="card rise">
+            <h3 class="card__title">Hors du clavier</h3>
+            <p class="small">8 ans de football en club, jeux vidéo d’aventure, de rôle et de gestion.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- 2 à 5. Projets -->
     <div
       v-for="(p, i) in chapters"
       :key="p.slug"
-      :ref="(el) => (steps[i + 1] = el)"
+      :ref="(el) => (steps[i + FIRST] = el)"
       :id="i === 0 ? 'projets' : undefined"
       class="step"
       :class="i % 2 === 0 ? 'step--left' : 'step--right'"
@@ -171,7 +231,7 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- 5. Suite -->
-    <div :ref="(el) => (steps[chapters.length + 1] = el)" class="step step--end">
+    <div :ref="(el) => (steps[chapters.length + FIRST] = el)" class="step step--end">
       <!-- les petits projets, juste avant la conclusion du récit -->
       <div class="others">
         <p class="kicker">Aussi réalisé</p>
@@ -290,6 +350,26 @@ onBeforeUnmount(() => {
 .hero__facts dd { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
 .hero__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__hint { margin-top: 28px; font-size: 15px; color: var(--accent); }
+
+/* Qui je suis */
+.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.about__text { font-size: 18px; padding: 32px; }
+.about__text p + p { margin-top: 1em; }
+.about__side { display: grid; gap: 16px; }
+.fact-gap { margin-top: 12px; }
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+}
+
+.step--about { justify-content: center; }
+.about-wrap { pointer-events: auto; width: min(100%, 940px); }
+.about-wrap .sec-head { text-align: left; }
+@media (max-width: 760px) {
+  .step.step--about { padding-top: 34vh; }
+  .about__text { padding: 22px 18px; font-size: 16px; }
+}
 
 /* Panneau d'un chapitre : une carte, lue de haut en bas */
 .panel {

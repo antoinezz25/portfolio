@@ -3,7 +3,7 @@ import { onMounted } from 'vue'
 import StoryScroll from '../components/story/StoryScroll.vue'
 import ContactForm from '../components/ContactForm.vue'
 import { profile } from '../data/profile'
-import { skillGroups, softSkills, languages } from '../data/skills'
+import { skillGroups, softSkills } from '../data/skills'
 import { icons, softIcons } from '../data/icons'
 import { asset } from '../data/asset'
 import { veille } from '../data/veille'
@@ -23,51 +23,6 @@ onMounted(() => (document.title = 'Antoine Duarte — Développeur data, BI et I
   <!-- Accueil + les 4 projets principaux, racontés au défilement -->
   <StoryScroll />
 
-  <!-- ========== À propos ========== -->
-  <section id="a-propos" class="section container" aria-labelledby="t-apropos">
-    <header class="sec-head">
-      <p class="kicker">À propos</p>
-      <h2 id="t-apropos" class="sec-title">Qui je suis</h2>
-      <p class="sec-lead">Étudiant en 3<sup>e</sup> année de BUT Informatique, passionné par la donnée et l’IA.</p>
-    </header>
-
-    <div class="about">
-      <div class="card about__text rise">
-        <p>
-          Ce qui me plaît, c’est de <strong>partir de données brutes et d’en faire quelque chose d’utile</strong> :
-          une alerte, un tableau de bord, une prévision.
-        </p>
-        <p>
-          J’ai découvert ce métier pendant mon <strong>stage à la DSIN de l’Université Marie et Louis Pasteur</strong>,
-          où j’ai construit un flux de données utilisé chaque jour par une application de santé étudiante.
-        </p>
-        <p>
-          Je suis <strong>rigoureux et autonome</strong>, mais j’aime travailler en équipe et partager une solution dès
-          que je la trouve. Face à un bug tenace, je garde mon calme et je cherche méthodiquement.
-        </p>
-      </div>
-
-      <div class="about__side">
-        <div class="card rise">
-          <h3 class="card__title">Formation</h3>
-          <p><strong>BUT Informatique</strong></p>
-          <p class="muted small">IUT Nord Franche-Comté, Belfort · 2024 à 2027</p>
-          <p class="fact-gap"><strong>Bac général, mention bien</strong></p>
-          <p class="muted small">Maths et NSI · 2024</p>
-        </div>
-        <div class="card rise">
-          <h3 class="card__title">Langues</h3>
-          <p class="chips">
-            <span v-for="l in languages" :key="l.name" class="chip">{{ l.name }} · {{ l.level }}</span>
-          </p>
-        </div>
-        <div class="card rise">
-          <h3 class="card__title">Hors du clavier</h3>
-          <p class="small">8 ans de football en club, jeux vidéo d’aventure, de rôle et de gestion.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ========== Compétences ========== -->
   <section id="competences" class="section container" aria-labelledby="t-comp">
@@ -155,18 +110,6 @@ onMounted(() => (document.title = 'Antoine Duarte — Développeur data, BI et I
 </template>
 
 <style scoped>
-/* À propos */
-.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.about__text { font-size: 18px; padding: 32px; }
-.about__text p + p { margin-top: 1em; }
-.about__side { display: grid; gap: 16px; }
-.fact-gap { margin-top: 12px; }
-@media (max-width: 900px) {
-  .about { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-}
-
 /* Compétences : 3 cartes, l'essentiel avec logo, le reste en une ligne */
 .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 @media (max-width: 960px) { .skills { grid-template-columns: 1fr; } }
@@ -202,9 +145,6 @@ onMounted(() => (document.title = 'Antoine Duarte — Développeur data, BI et I
 .soft:hover .soft__icon { background: var(--accent); color: #000; }
 .soft__name { font-family: var(--font-display); font-size: 18px; margin-bottom: 6px; }
 .soft__proof { font-size: 14px; color: var(--muted); line-height: 1.5; }
-@media (max-width: 520px) {
-  .about__text { padding: 22px 18px; font-size: 16px; }
-}
 @media (max-width: 700px) {
   .soft-skills { grid-template-columns: 1fr; gap: 8px; }
   .soft { display: flex; gap: 14px; align-items: flex-start; padding: 14px; }
