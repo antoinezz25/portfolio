@@ -6,7 +6,7 @@ import { profile } from '../data/profile'
   <footer class="footer">
     <div class="container footer__inner">
       <p>{{ profile.name }} · {{ new Date().getFullYear() }}</p>
-      <p class="muted small">Site codé à la main avec Vue.js et Three.js.</p>
+      <p class="muted small">Site codé avec Vue.js et Three.js.</p>
     </div>
   </footer>
 </template>

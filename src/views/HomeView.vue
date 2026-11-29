@@ -4,7 +4,7 @@ import StoryScroll from '../components/story/StoryScroll.vue'
 import ContactForm from '../components/ContactForm.vue'
 import { profile } from '../data/profile'
 import { skillGroups, softSkills } from '../data/skills'
-import { icons, softIcons } from '../data/icons'
+import { icons, softIcons, lineIcons } from '../data/icons'
 import { asset } from '../data/asset'
 import { veille } from '../data/veille'
 
@@ -77,15 +77,21 @@ onMounted(() => (document.title = 'Antoine Duarte — Développeur data, BI et I
       <p class="sec-lead">Les sites où je suis l’actualité de l’IA et de la data, chaque semaine.</p>
     </header>
     <div class="veille">
-      <div v-for="g in veille" :key="g.title" class="card rise">
-        <h3 class="card__title">{{ g.title }}</h3>
+      <section v-for="(g, gi) in veille" :key="g.title" class="card veille__group rise" :aria-labelledby="`v-${gi}`">
+        <h3 :id="`v-${gi}`" class="veille__title">{{ g.title }}</h3>
         <ul class="veille__list">
           <li v-for="src in g.sources" :key="src.url">
-            <a :href="src.url" target="_blank" rel="noopener">{{ src.name }}<span class="sr-only"> (nouvel onglet)</span></a>
-            <p class="muted small">{{ src.note }}</p>
+            <a :href="src.url" target="_blank" rel="noopener" class="source plain">
+              <img class="source__badge" :src="asset(`img/veille/${src.favicon}`)" alt="" width="32" height="32" loading="lazy" />
+              <span class="source__text">
+                <span class="source__name">{{ src.name }}<span class="sr-only"> (nouvel onglet)</span></span>
+                <span class="source__note">{{ src.note }}</span>
+              </span>
+              <svg class="source__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="lineIcons['arrow-up-right']" />
+            </a>
           </li>
         </ul>
-      </div>
+      </section>
     </div>
   </section>
 
@@ -152,12 +158,29 @@ onMounted(() => (document.title = 'Antoine Duarte — Développeur data, BI et I
   .soft__name { font-size: 16px; margin-bottom: 2px; }
 }
 
-/* Veille */
+/* Veille : 3 groupes, chaque source est une ligne cliquable avec son logo */
 .veille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
-@media (max-width: 900px) { .veille { grid-template-columns: 1fr; } }
-.veille__list li { padding: 10px 0; border-top: 1px solid var(--line); }
-.veille__list li:first-child { border-top: 0; padding-top: 0; }
-.veille__list a { font-weight: 600; }
+@media (max-width: 960px) { .veille { grid-template-columns: 1fr; } }
+.veille__group { padding: 22px 16px 14px; }
+.veille__title { font-size: 18px; margin: 0 8px 12px; }
+.veille__list { display: grid; gap: 2px; }
+.source {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  color: var(--text);
+  transition: background 0.2s ease;
+}
+.source:hover { background: var(--surface-2); }
+.source__badge { flex: none; width: 32px; height: 32px; border-radius: 6px; }
+.source__text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.source__name { font-weight: 600; }
+.source__note { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.source__arrow { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform 0.2s ease, color 0.2s ease; }
+.source:hover .source__arrow { color: var(--accent); transform: translate(2px, -2px); }
+.source:hover .source__name { color: var(--accent); }
+.source:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
