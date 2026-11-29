@@ -67,10 +67,9 @@ export const projects = [
       { src: asset('img/projets/stage-dsin/2.webp'), w: 1600, alt: 'Composant tMap de Talend reliant les colonnes d’entrée aux colonnes de sortie', caption: 'Le tMap : chaque colonne de l’API est reliée au fichier de sortie, avec deux recherches (nationalité et login LDAP).' },
       { src: asset('img/projets/stage-dsin/3.webp'), w: 1600, alt: 'Job exporté et lancé depuis un terminal PowerShell', caption: 'Le job exporté en programme autonome, lancé en ligne de commande pour tourner chaque jour sans Talend.' },
     ],
-    links: [
-      { label: 'Rapport de stage détaillé (14 traces)', url: 'https://github.com/antoinezz25/portfolio_but2' },
-    ],
-    next: "Le passage en production partielle de Pégase est prévu à la rentrée 2026 : le flux Calcium et sa documentation ont été transmis à l’équipe pour la suite.",
+    links: [],
+    linksNote: 'Le code et le rapport contiennent des données internes à l’université : ils ne sont pas publics. Démonstration possible sur demande.',
+    next: "À la fin du stage, le flux Calcium et sa documentation ont été transmis à l’équipe, qui les reprend pour le passage progressif à Pégase.",
   },
   {
     slug: 'centre-aquatique',
@@ -124,7 +123,7 @@ export const projects = [
     ],
     links: [],
     privateRepo: true,
-    next: "Prochaines étapes : brancher les vrais boîtiers, entraîner les modèles de prévision sur les relevés réels et lancer les tests de charge.",
+    next: "Brancher les vrais boîtiers, entraîner les modèles de prévision sur les relevés réels et lancer les tests de charge.",
   },
   {
     slug: 'gp-explorer',
@@ -180,7 +179,7 @@ export const projects = [
     ],
     links: [],
     privateRepo: true,
-    next: 'Évolutions possibles : paiement en ligne réel et notifications en direct pendant la course.',
+    next: 'Paiement en ligne réel et notifications en direct pendant la course.',
   },
   {
     slug: 'fps-zombie',
@@ -233,7 +232,7 @@ export const projects = [
     ],
     links: [],
     privateRepo: true,
-    next: 'Évolutions possibles : plusieurs armes à débloquer et un classement des meilleurs scores.',
+    next: 'Plusieurs armes à débloquer et un classement des meilleurs scores.',
   },
   {
     slug: 'oauth',

@@ -7,7 +7,6 @@ L'accueil raconte mes projets au défilement : chaque projet est représenté pa
 ## Lancer le site en local
 
 ```bash
-cd site
 npm install
 npm run dev
 ```
@@ -20,16 +19,16 @@ Tout le texte est dans `src/data/`, sans avoir à toucher aux composants :
 
 | Fichier | Contenu |
 |---|---|
-| `profile.js` | Nom, e-mail, GitHub, lien du CV, photo |
+| `profile.js` | Nom, e-mail, GitHub, lien du CV |
 | `projects.js` | Les 4 projets principaux et les « autres projets » |
 | `skills.js` | Compétences techniques, savoir-être, langues |
-| `posts.js` | Articles du journal de veille |
+| `veille.js` | Les sites de ma veille (nom, lien, note, favicon) |
 
 Pour ajouter des captures : les déposer dans `raw-images/<dossier>/`, lancer `npm run images` (conversion en WebP dans `public/img/`), puis les référencer dans `projects.js`.
 
 ## Formulaire de contact
 
-Sans configuration, le formulaire ouvre la messagerie du visiteur avec le message prérempli.
+Sans configuration, le formulaire ouvre Gmail dans un nouvel onglet avec le message prérempli ; des liens de secours permettent d'utiliser une autre messagerie ou de copier l'adresse.
 Pour recevoir les messages directement :
 
 1. Créer un formulaire gratuit sur https://formspree.io.

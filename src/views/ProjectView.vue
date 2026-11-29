@@ -74,6 +74,11 @@ function openImage(img) {
             <p><span class="challenge__tag challenge__tag--ok">Solution</span>{{ c.solution }}</p>
           </div>
         </section>
+
+        <section v-if="project.next" aria-labelledby="h-suite">
+          <h2 id="h-suite" class="block__title">Et après ?</h2>
+          <p>{{ project.next }}</p>
+        </section>
       </div>
 
       <aside class="side">
@@ -89,6 +94,7 @@ function openImage(img) {
             <a :href="l.url" target="_blank" rel="noopener">{{ l.label }}<span class="sr-only"> (nouvel onglet)</span></a>
           </p>
           <p v-if="project.privateRepo" class="muted small">Code dans un dépôt d’équipe privé. Démonstration possible sur demande.</p>
+          <p v-if="project.linksNote" class="muted small">{{ project.linksNote }}</p>
         </div>
       </aside>
     </div>
