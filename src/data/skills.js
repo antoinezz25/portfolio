@@ -48,7 +48,7 @@ export const skillGroups = [
 
 export const softSkills = [
   { name: 'Rigueur', proof: 'Documentation technique en LaTeX pour que mon travail puisse être repris.' },
-  { name: 'Autonomie', proof: 'Montée en compétence seul sur Pégase, un domaine que je ne connaissais pas.' },
+  { name: 'Autonomie', proof: 'Montée en compétence seul sur Pégase, un système d’information que je ne connaissais pas.' },
   { name: 'Travail en équipe', proof: 'Quatre projets à 2, 4 ou 5 personnes, avec Git et des revues régulières.' },
   { name: 'Communication', proof: 'Présentation de mon flux devant l’équipe et partage de solutions par écrit.' },
   { name: 'Calme', proof: 'Face à une API qui refuse les connexions : on analyse, on ne panique pas.' },

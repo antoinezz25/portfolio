@@ -4,7 +4,7 @@ import StoryScroll from '../components/story/StoryScroll.vue'
 import ContactForm from '../components/ContactForm.vue'
 import { profile } from '../data/profile'
 import { skillGroups, softSkills, languages } from '../data/skills'
-import { icons } from '../data/icons'
+import { icons, softIcons } from '../data/icons'
 import { asset } from '../data/asset'
 import { veille } from '../data/veille'
 
@@ -104,9 +104,12 @@ onMounted(() => (document.title = 'Antoine Duarte — Développeur data, BI et I
 
     <h3 class="sub">Savoir-être</h3>
     <ul class="soft-skills">
-      <li v-for="s in softSkills" :key="s.name" class="card rise">
-        <p class="soft-skills__name">{{ s.name }}</p>
-        <p class="muted small">{{ s.proof }}</p>
+      <li v-for="s in softSkills" :key="s.name" class="soft rise">
+        <svg class="soft__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="softIcons[s.name]" />
+        <div>
+          <p class="soft__name">{{ s.name }}</p>
+          <p class="soft__proof">{{ s.proof }}</p>
+        </div>
       </li>
     </ul>
   </section>
@@ -177,14 +180,37 @@ onMounted(() => (document.title = 'Antoine Duarte — Développeur data, BI et I
 .skill__used a:hover { color: var(--accent); }
 .skills__more { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
 .sub { font-size: 22px; margin: 48px 0 16px; }
-.soft-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-.soft-skills .card { padding: 18px; }
+.soft-skills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1100px) { .soft-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.soft {
+  position: relative;
+  padding: 22px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.soft:hover { border-color: var(--accent); transform: translateY(-2px); }
+.soft__icon {
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  margin-bottom: 16px;
+  color: var(--accent);
+  background: rgba(91, 116, 255, 0.12);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.soft:hover .soft__icon { background: var(--accent); color: #000; }
+.soft__name { font-family: var(--font-display); font-size: 18px; margin-bottom: 6px; }
+.soft__proof { font-size: 14px; color: var(--muted); line-height: 1.5; }
 @media (max-width: 520px) {
-  .soft-skills { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .soft-skills .card { padding: 14px; }
   .about__text { padding: 22px 18px; font-size: 16px; }
 }
-.soft-skills__name { font-family: var(--font-display); color: var(--accent); margin-bottom: 4px; }
+@media (max-width: 700px) {
+  .soft-skills { grid-template-columns: 1fr; gap: 8px; }
+  .soft { display: flex; gap: 14px; align-items: flex-start; padding: 14px; }
+  .soft__icon { flex: none; width: 40px; height: 40px; padding: 9px; margin: 0; }
+  .soft__name { font-size: 16px; margin-bottom: 2px; }
+}
 
 /* Veille */
 .veille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
