@@ -1,40 +1,48 @@
-// Compétences présentées comme les tables d'un schéma de base de données :
-// chaque ligne indique où la compétence a été utilisée (preuve), plutôt qu'un pourcentage.
+// Compétences : une tuile par technologie, avec son logo et les projets où je l'ai utilisée.
+// icon = clé dans icons.js (logo d'une couleur) ou logo = fichier de public/img/logos (logo officiel en couleurs) ; used = [nom court du projet, slug de sa page ou null]
 
-export const skillTables = [
+const STAGE = ['Stage', 'stage-dsin']
+const GP = ['GP Explorer', 'gp-explorer']
+const AQUA = ['Centre aquatique', 'centre-aquatique']
+const ZOMBIE = ['Survie zombie', 'fps-zombie']
+const BOUTIQUE = ['Boutique', null]
+const OAUTH = ['OAuth', null]
+
+export const skillGroups = [
   {
-    name: 'data_bi',
-    title: 'Données & Business Intelligence',
-    rows: [
-      { skill: 'SQL (PostgreSQL, MySQL)', proof: 'Stage DSIN, GP Explorer, boutique', slug: 'stage-dsin' },
-      { skill: 'Flux ETL (Talend / Talaxie)', proof: 'Flux Calcium au stage', slug: 'stage-dsin' },
-      { skill: 'Business Objects, QlikSense', proof: 'Requêtes et tableaux de bord au stage', slug: 'stage-dsin' },
-      { skill: 'MongoDB', proof: 'Centre aquatique, démo OAuth', slug: 'centre-aquatique' },
-      { skill: 'Modélisation Merise (MCD / MLD)', proof: 'SAÉ de BUT 1 et 2' },
+    name: 'data',
+    title: 'Données & BI',
+    items: [
+      { name: 'PostgreSQL', icon: 'postgresql', used: [STAGE, GP] },
+      { name: 'MongoDB', icon: 'mongodb', used: [AQUA, OAUTH] },
+      { name: 'Talend / Talaxie', icon: 'talend', used: [STAGE] },
+      { name: 'Business Objects', icon: 'sap', used: [STAGE] },
+      { name: 'QlikSense', icon: 'qlik', used: [STAGE] },
     ],
+    more: ['SQL', 'MySQL', 'Merise (MCD / MLD)'],
   },
   {
     name: 'dev',
     title: 'Développement',
-    rows: [
-      { skill: 'Java', proof: 'Serveur TCP du centre aquatique, filtres Talend', slug: 'centre-aquatique' },
-      { skill: 'Python (Flask, scikit-learn)', proof: 'Boutique, IA du centre aquatique', slug: 'centre-aquatique' },
-      { skill: 'JavaScript, Node.js, Express', proof: 'API du GP Explorer et du centre aquatique', slug: 'gp-explorer' },
-      { skill: 'Vue.js 3, HTML / CSS', proof: 'GP Explorer, ce portfolio', slug: 'gp-explorer' },
-      { skill: 'C', proof: 'Cours d’algorithmique et de systèmes' },
-      { skill: 'C# (Unity)', proof: 'Survie zombie', slug: 'fps-zombie' },
+    items: [
+      { name: 'Java', logo: 'java.svg', used: [AQUA, STAGE] },
+      { name: 'Python', icon: 'python', used: [AQUA, BOUTIQUE] },
+      { name: 'JavaScript · Node.js', icon: 'nodedotjs', used: [GP, AQUA] },
+      { name: 'Vue.js', icon: 'vuedotjs', used: [GP, ['Ce portfolio', null]] },
+      { name: 'C# · Unity', logo: 'csharp.svg', used: [ZOMBIE] },
     ],
+    more: ['HTML / CSS', 'Express', 'Flask', 'scikit-learn', 'C'],
   },
   {
     name: 'outils',
     title: 'Outils & méthodes',
-    rows: [
-      { skill: 'Git, GitHub', proof: 'Tous les projets d’équipe' },
-      { skill: 'Docker, Docker Compose', proof: 'DREmgr au stage, centre aquatique', slug: 'centre-aquatique' },
-      { skill: 'Tests (Cucumber, Selenium, Jenkins)', proof: 'Centre aquatique', slug: 'centre-aquatique' },
-      { skill: 'API REST, Swagger', proof: 'API Pégase, GP Explorer', slug: 'stage-dsin' },
-      { skill: 'Méthodes agiles, cahier des charges, Gantt', proof: 'SAÉ et stage' },
+    items: [
+      { name: 'Git · GitHub', icon: 'git', used: [['Tous les projets', null]] },
+      { name: 'Docker', icon: 'docker', used: [AQUA, STAGE] },
+      { name: 'Jenkins', icon: 'jenkins', used: [AQUA] },
+      { name: 'Swagger', icon: 'swagger', used: [STAGE, GP] },
     ],
+    more: ['Cucumber', 'Selenium', 'Méthodes agiles', 'Gantt'],
   },
 ]
 

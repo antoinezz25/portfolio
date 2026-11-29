@@ -3,8 +3,17 @@ import { onMounted } from 'vue'
 import StoryScroll from '../components/story/StoryScroll.vue'
 import ContactForm from '../components/ContactForm.vue'
 import { profile } from '../data/profile'
-import { skillTables, softSkills, languages } from '../data/skills'
+import { skillGroups, softSkills, languages } from '../data/skills'
+import { icons } from '../data/icons'
+import { asset } from '../data/asset'
 import { veille } from '../data/veille'
+
+// les logos trop sombres pour le fond noir passent en blanc cassé
+function logoColor(key) {
+  const h = icons[key].hex
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.3 ? '#e8e8e8' : h
+}
 
 onMounted(() => (document.title = 'Antoine Duarte — Développeur data, BI et IA | Portfolio'))
 
@@ -65,22 +74,32 @@ onMounted(() => (document.title = 'Antoine Duarte — Développeur data, BI et I
     <header class="sec-head">
       <p class="kicker">Compétences</p>
       <h2 id="t-comp" class="sec-title">Ce que je sais faire</h2>
-      <p class="sec-lead">Chaque compétence est reliée au projet où je l’ai utilisée.</p>
+      <p class="sec-lead">Les outils que j’utilise, et les projets où je m’en suis servi.</p>
     </header>
 
     <div class="skills">
-      <div v-for="t in skillTables" :key="t.name" class="card rise">
-        <h3 class="card__title">{{ t.title }}</h3>
+      <section v-for="g in skillGroups" :key="g.name" class="card skills__group rise" :aria-labelledby="`sk-${g.name}`">
+        <h3 :id="`sk-${g.name}`" class="card__title">{{ g.title }}</h3>
         <ul class="skills__list">
-          <li v-for="r in t.rows" :key="r.skill">
-            <p class="skills__name">{{ r.skill }}</p>
-            <p class="small">
-              <RouterLink v-if="r.slug" :to="`/projets/${r.slug}`">{{ r.proof }}</RouterLink>
-              <span v-else class="muted">{{ r.proof }}</span>
-            </p>
+          <li v-for="it in g.items" :key="it.name" class="skill">
+            <svg v-if="it.icon" class="skill__logo" viewBox="0 0 24 24" aria-hidden="true" :style="{ color: logoColor(it.icon) }">
+              <path :d="icons[it.icon].path" fill="currentColor" />
+            </svg>
+            <img v-else class="skill__logo" :src="asset(`img/logos/${it.logo}`)" alt="" width="26" height="26" loading="lazy" />
+            <span class="skill__text">
+              <span class="skill__name">{{ it.name }}</span>
+              <span class="skill__used">
+                <template v-for="(u, k) in it.used" :key="u[0]">
+                  <RouterLink v-if="u[1]" :to="`/projets/${u[1]}`">{{ u[0] }}</RouterLink>
+                  <span v-else>{{ u[0] }}</span>
+                  <span v-if="k < it.used.length - 1" aria-hidden="true"> · </span>
+                </template>
+              </span>
+            </span>
           </li>
         </ul>
-      </div>
+        <p class="skills__more"><span class="muted">Aussi :</span> {{ g.more.join(' · ') }}</p>
+      </section>
     </div>
 
     <h3 class="sub">Savoir-être</h3>
@@ -145,12 +164,18 @@ onMounted(() => (document.title = 'Antoine Duarte — Développeur data, BI et I
 @media (max-width: 520px) {
 }
 
-/* Compétences */
+/* Compétences : 3 cartes, l'essentiel avec logo, le reste en une ligne */
 .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 @media (max-width: 960px) { .skills { grid-template-columns: 1fr; } }
-.skills__list li { padding: 10px 0; border-top: 1px solid var(--line); }
-.skills__list li:first-child { border-top: 0; padding-top: 0; }
-.skills__name { font-weight: 600; }
+.skills__list { display: grid; gap: 14px; }
+.skill { display: flex; align-items: center; gap: 12px; }
+.skill__logo { flex: none; width: 26px; height: 26px; }
+.skill__text { display: flex; flex-direction: column; min-width: 0; }
+.skill__name { font-weight: 600; line-height: 1.3; }
+.skill__used { font-size: 13px; color: var(--muted); }
+.skill__used a { color: var(--muted); text-decoration-color: var(--line); }
+.skill__used a:hover { color: var(--accent); }
+.skills__more { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
 .sub { font-size: 22px; margin: 48px 0 16px; }
 .soft-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
 .soft-skills .card { padding: 18px; }
