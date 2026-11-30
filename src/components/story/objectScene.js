@@ -63,6 +63,8 @@ export async function createStoryScene(canvas, { reducedMotion, onSelect, onHove
   const objects = []
   const single = []
   for (const p of chapters) {
+    // sur téléphone, seul l'ordinateur de l'accueil est affiché : on ne construit pas les objets des projets
+    if (lowPower) { single.push(null); continue }
     const o = BUILDERS[p.slug] ? BUILDERS[p.slug](M) : new THREE.Group()
     objects.push(o)
     await pause()
@@ -87,7 +89,7 @@ export async function createStoryScene(canvas, { reducedMotion, onSelect, onHove
   pc.traverse((m) => m.geometry?.dispose())
 
   await pause()
-  const layer = createParticleLayer({ shapes: [intro, scatter, ...single, scatter], pixelRatio: renderer.getPixelRatio(), size: lowPower ? 2.6 : 2.1 })
+  const layer = createParticleLayer({ shapes: [intro, scatter, ...single.map((s) => s ?? scatter), scatter], pixelRatio: renderer.getPixelRatio(), size: lowPower ? 2.6 : 2.1 })
   scene.add(layer.points)
 
   // zone de survol : une sphère invisible autour de l'objet du chapitre en cours
@@ -126,7 +128,8 @@ export async function createStoryScene(canvas, { reducedMotion, onSelect, onHove
     return SWING.has(chapters[step - FIRST]?.slug) ? -0.3 + Math.sin(t * 0.4) * 0.35 : -0.5 + Math.sin(t * 0.25) * 0.6
   }
   // « Qui je suis » (étape 1) et la fin : les particules se dispersent et disparaissent, le texte reste seul
-  const visibleAt = (step) => (step === 1 || step === STEPS - 1 ? 0 : 1)
+  // sur téléphone, les projets n'ont pas d'objet : seul l'ordinateur de l'accueil est visible
+  const visibleAt = (step) => (step === 1 || step === STEPS - 1 || (lowPower && step > 0) ? 0 : 1)
 
   function resize() {
     const w = canvas.clientWidth
