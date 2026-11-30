@@ -92,7 +92,7 @@ export const projects = [
     org: 'IUT Nord Franche-Comté',
     team: '5 personnes',
     categories: ['ia', 'data', 'java', 'web'],
-    stack: ['Java (sockets TCP)', 'Node.js / Express', 'MongoDB', 'Vue.js 3', 'Python', 'scikit-learn', 'OpenCV', 'ESP32', 'Docker', 'Jenkins', 'Cucumber', 'Selenium'],
+    stack: ['Java (sockets TCP)', 'Node.js / Express', 'MongoDB', 'Vue.js 3', 'Quasar (PWA)', 'WebSocket', 'Python', 'scikit-learn', 'OpenCV', 'ESP32', 'Docker', 'Jenkins', 'Cucumber', 'Selenium'],
     cover: null,
     diagram: 'iot',
     intro:
@@ -105,7 +105,7 @@ export const projects = [
       "<strong>Tableau de bord web</strong> : état en temps réel, courbes, comparaisons et bilan hebdomadaire du directeur.",
     ],
     role:
-      "Je m’occupe des tests (scénarios Cucumber, tests Selenium, plan de performance sur Jenkins) et de l’intégration entre l’API, le serveur Java, MongoDB et Docker.",
+      "Je travaille sur plusieurs parties du code : l’API Node.js (routes qui reçoivent les mesures du serveur Java), les écrans du tableau de bord (alertes, signalements, boîtiers), l’application mobile des usagers (Quasar, en PWA) et la mise en place avec Docker. J’écris aussi les tests d’acceptation (Cucumber, Selenium) qui tournent sur Jenkins.",
     challenges: [
       {
         problem: "Comment prouver que le système tient la charge alors que tous les boîtiers peuvent se reconnecter à la même seconde après une coupure Wi-Fi ?",
