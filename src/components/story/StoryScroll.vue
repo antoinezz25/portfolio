@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
         <dl class="hero__facts">
           <div><dt>Stage</dt><dd>DSIN de l’Université Marie et Louis Pasteur</dd></div>
           <div><dt>Projets</dt><dd>4 projets détaillés, de la data au jeu vidéo</dd></div>
-          <div><dt>Après le BUT</dt><dd>Un master en data et IA</dd></div>
+          <div><dt>Après le BUT</dt><dd>Un master ou une école d’ingénieurs en data et IA</dd></div>
         </dl>
         <p class="hero__actions">
           <a href="#projets" class="btn">Voir mes projets</a>
@@ -166,22 +166,24 @@ onBeforeUnmount(() => {
       <header class="sec-head">
         <p class="kicker">À propos</p>
         <h2 id="t-apropos" class="sec-title">Qui je suis</h2>
-        <p class="sec-lead">Étudiant en 3<sup>e</sup> année de BUT Informatique, passionné par la donnée et l’IA.</p>
+        <p class="sec-lead">Ce qui me motive : la donnée, et tout ce que l’IA permet d’en tirer.</p>
       </header>
 
       <div class="about">
         <div class="card about__text rise">
           <p>
-            Ce qui me plaît, c’est de <strong>partir de données brutes et d’en faire quelque chose d’utile</strong> :
-            une alerte, un tableau de bord, une prévision.
+            J’aime travailler avec <strong>la donnée</strong> : comprendre d’où elle vient, la nettoyer, puis la rendre
+            utile à quelqu’un.
           </p>
           <p>
-            J’ai découvert ce métier pendant mon <strong>stage à la DSIN de l’Université Marie et Louis Pasteur</strong>,
-            où j’ai construit un flux de données utilisé chaque jour par une application de santé étudiante.
+            Mon <strong>stage à la DSIN de l’Université Marie et Louis Pasteur</strong> me l’a confirmé : j’y ai conçu
+            seul un flux qui alimente chaque jour l’application de rendez-vous médicaux des étudiants.
           </p>
           <p>
-            Je suis <strong>rigoureux et autonome</strong>, mais j’aime travailler en équipe et partager une solution dès
-            que je la trouve. Face à un bug tenace, je garde mon calme et je cherche méthodiquement.
+            L’étape suivante, pour moi, c’est <strong>l’intelligence artificielle</strong>. Je suis chaque semaine les
+            nouveaux modèles et les articles de recherche, et j’aime voir une IA tirer d’un jeu de données ce qu’on n’y
+            voyait pas. C’est pour me former à ce domaine que je vise un <strong>master ou une école d’ingénieurs en data
+            et IA</strong>.
           </p>
         </div>
 
